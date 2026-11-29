@@ -26,10 +26,10 @@ garrettberliner.github.io/
 │   └── index.html              # Bulleted list of publications & theses
 │
 ├── cv/
-│   └── index.html              # Link to the CV PDF
+│   └── index.html              # CV PDF preview + download button
 │
 ├── resume/
-│   └── index.html              # Link to the resume PDF
+│   └── index.html              # Resume PDF preview + download button
 │
 ├── diary/                       # Diary section (currently hidden from nav)
 │   ├── index.html              # Diary listing — data-driven from JSON
@@ -77,7 +77,7 @@ garrettberliner.github.io/
 
 - **No motion animations** — no entrance, typewriter, floating, drifting, pulsing, or hover-lift effects
 - **Simple list pages** — Experience and Research are plain bulleted lists
-- **Direct PDF links** — Resume and CV pages link straight to the PDFs
+- **PDF pages** — Resume and CV show an inline preview with a download button below (touch devices get just the button)
 - **Mobile menu** — full-screen menu at ≤768px; closes via the toggle, a link, tapping empty space, Escape, or widening past the breakpoint; keeps keyboard focus inside while open
 - **Nav states** — hover shows a light background; only the current page is underlined
 - **Focus-visible styles** — 2px burnt-orange outlines for keyboard navigation
