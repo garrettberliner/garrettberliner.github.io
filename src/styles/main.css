@@ -1574,6 +1574,7 @@ footer::after {
 
     .footer-content {
         flex-direction: column;
+        align-items: center;
     }
 
     .footer-links {

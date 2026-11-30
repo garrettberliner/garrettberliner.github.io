@@ -14,94 +14,190 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gloock&family=Jost:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/site.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header>
-        <a href="/" class="header-logo header-logo--home" aria-label="Garrett Berliner - Home" title="Home">
-            <span aria-hidden="true">🌈</span>
-        </a>
 
-        <nav aria-label="Main navigation">
-            <ul class="nav-menu" id="primary-nav">
-                <li><a href="/about/">About</a></li>
-                <li><a href="/experience/">Experience</a></li>
-                <li><a href="/research/" class="active" aria-current="page">Research</a></li>
-                <li><a href="/resume/">Resume</a></li>
-                <li><a href="/cv/">CV</a></li>
-            </ul>
-        </nav>
-
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="/" class="header-logo">Garrett Berliner</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-menu" id="primary-nav">
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/experience/">Experience</a></li>
+                    <li><a href="/research/" aria-current="page">Research</a></li>
+                    <li><a href="/resume/">Resume</a></li>
+                    <li><a href="/cv/">CV</a></li>
+                    <li class="nav-cta"><a href="mailto:garrettberliner@gmail.com">Email me</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" data-breakpoint="(max-width: 900px)">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </header>
-    <div class="page-wrapper page-wrapper--research">
-        <div class="organic-shape organic-shape--red" style="width:450px;height:450px;top:5%;right:-180px;"></div>
-        <div class="organic-shape organic-shape--brown" style="width:350px;height:350px;bottom:15%;left:-120px;"></div>
 
-        <main id="main-content" tabindex="-1">
-            <section class="content-section simple-page">
-                <div class="section-header">
-                    <div class="section-divider"><span class="leaf-icon" aria-hidden="true">📜</span><hr></div>
-                    <h1>Research &amp; Publications</h1>
-                    <p>Peer-reviewed computing education research conducted at Oregon State University under Dr. Jennifer Parham-Mocello.</p>
-                </div>
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro">
+            <div class="wrap">
+                <h1 class="page-title">Research</h1>
+                <p class="page-lede">During my time at Oregon State, I conducted Computer Science Education research under <a href="https://web.engr.oregonstate.edu/~parhammj/" target="_blank" rel="noopener">Dr. Jennifer Parham-Mocello</a> for 4 years, from 2021 through 2025. My work was funded through a $1,000,000 <a href="https://research.engr.oregonstate.edu/childsplay/" target="_blank" rel="noopener">National Science Foundation (NSF) CSforALL grant</a> Dr. Parham-Mocello received in 2019 to develop CS curriculum for 6th &amp; 7th grade teachers &amp; students at a local dual-language immersion (Spanish &amp; English) middle school. The research aimed to make computer science more equitable &amp; accessible at the middle school level through game-oriented curriculum, delaying programming &amp; using board games to explain CS concepts.</p>
+                <p class="page-lede">My undergraduate thesis focused on developing &amp; implementing innovative practices to teach computer science to middle school students, &amp; my master's thesis investigated effective ways to provide professional development to middle school computer science teachers with math &amp; science backgrounds. This 4-year research stint netted 2 theses &amp; 4 publications:</p>
+            </div>
+        </section>
 
-                <section class="simple-list-section">
-                    <h2>Publications</h2>
-                <ul class="simple-profile-list publication-list-simple">
+        <section class="section section-sand section-tight" aria-labelledby="catalog-title">
+            <div class="wrap">
+                <h2 class="section-title" id="catalog-title">Publications &amp; Theses</h2>
+                <ul class="catalog">
                     <li>
-                        <strong>Impacts of Professional Development on Knowledge for Teaching Middle School Computer Science</strong>
-                        <span>IEEE Frontiers in Education, 2025 · First author</span>
-                        G. Berliner, J. Parham-Mocello, and M. Niess. A mixed-methods study of teacher knowledge and professional development over one academic year.
-                        <a href="https://doi.org/10.1109/FIE63693.2025.11328506" target="_blank" rel="noopener">View DOI →</a>
+                        <button class="sheet" type="button" data-dialog="card-fie-2025">
+                            <span class="sheet-head"><span>IEEE FIE · Nashville, TN</span><span>2025</span></span>
+                            <span class="sheet-title">Impacts of Professional Development on Knowledge for Teaching Middle School Computer Science</span>
+                            <span class="sheet-meta">G. Berliner, J. Parham-Mocello, &amp; M. Niess</span>
+                            <span class="sheet-foot"><span class="sheet-more">Read more</span><span class="sheet-tag">Presented</span></span>
+                        </button>
                     </li>
                     <li>
-                        <strong>Manipulatives for Teaching Computer Science Concepts</strong>
-                        <span>IEEE Frontiers in Education, 2023</span>
-                        J. Parham-Mocello, G. Berliner, and A. Gupta. An investigation of physical objects and hands-on activities for teaching foundational computing concepts.
-                        <a href="https://doi.org/10.1109/FIE58773.2023.10343500" target="_blank" rel="noopener">View DOI →</a>
+                        <button class="sheet" type="button" data-dialog="card-fie-2023">
+                            <span class="sheet-head"><span>IEEE FIE · College Station, TX</span><span>2023</span></span>
+                            <span class="sheet-title">Manipulatives for Teaching Computer Science Concepts</span>
+                            <span class="sheet-meta">J. Parham-Mocello, G. Berliner, &amp; A. Gupta</span>
+                            <span class="sheet-foot"><span class="sheet-more">Read more</span></span>
+                        </button>
                     </li>
                     <li>
-                        <strong>Putting Computing on the Table: Using Physical Games to Teach Computer Science</strong>
-                        <span>ACM SIGCSE, 2023 · Conference presenter</span>
-                        J. Parham-Mocello, M. Erwig, M. Niess, J. Weber, M. Smith, and G. Berliner. A non-coding curriculum that uses familiar physical games to teach foundational computing concepts.
-                        <a href="https://doi.org/10.1145/3545945.3569883" target="_blank" rel="noopener">View DOI →</a>
+                        <button class="sheet" type="button" data-dialog="card-sigcse-2023">
+                            <span class="sheet-head"><span>ACM SIGCSE · Toronto, ON</span><span>2023</span></span>
+                            <span class="sheet-title">Putting Computing on the Table: Using Physical Games to Teach Computer Science</span>
+                            <span class="sheet-meta">J. Parham-Mocello, M. Erwig, M. Niess, J. Weber, M. Smith, &amp; G. Berliner</span>
+                            <span class="sheet-foot"><span class="sheet-more">Read more</span><span class="sheet-tag">Presented</span></span>
+                        </button>
                     </li>
                     <li>
-                        <strong>Using a Functional Board Game Language to Teach Middle School Programming</strong>
-                        <span>IEEE Frontiers in Education, 2022</span>
-                        J. Parham-Mocello, M. Erwig, M. Niess, A. Nelson, J. Weber, and G. Berliner. A study of a text-based, functional language for programming familiar board games.
-                        <a href="https://doi.org/10.1109/FIE56618.2022.9962569" target="_blank" rel="noopener">View DOI →</a>
+                        <button class="sheet" type="button" data-dialog="card-fie-2022">
+                            <span class="sheet-head"><span>IEEE FIE · Uppsala, Sweden</span><span>2022</span></span>
+                            <span class="sheet-title">Using a Functional Board Game Language to Teach Middle School Programming</span>
+                            <span class="sheet-meta">J. Parham-Mocello, M. Erwig, M. Niess, A. Nelson, J. Weber, &amp; G. Berliner</span>
+                            <span class="sheet-foot"><span class="sheet-more">Read more</span></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sheet" type="button" data-dialog="card-ms-thesis">
+                            <span class="sheet-head"><span>M.S. Thesis · Corvallis, OR</span><span>2025</span></span>
+                            <span class="sheet-title">Impacts of Professional Development on Knowledge for Teaching Computer Science</span>
+                            <span class="sheet-meta">Garrett Berliner</span>
+                            <span class="sheet-foot"><span class="sheet-more">Read more</span></span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="sheet" type="button" data-dialog="card-hc-thesis">
+                            <span class="sheet-head"><span>Honors Thesis · Corvallis, OR</span><span>2023</span></span>
+                            <span class="sheet-title">Teaching Fundamental Computer Science Concepts Utilizing Manipulatives</span>
+                            <span class="sheet-meta">Garrett Berliner</span>
+                            <span class="sheet-foot"><span class="sheet-more">Read more</span></span>
+                        </button>
                     </li>
                 </ul>
-                </section>
 
-                <section class="simple-list-section">
-                    <h2>Theses</h2>
-                    <ul class="simple-profile-list">
-                        <li><strong>Impacts of Professional Development on Knowledge for Teaching Computer Science</strong><span>M.S. thesis, 2025</span>Unanimous pass with no edits.</li>
-                        <li><strong>Teaching Fundamental Computer Science Concepts Utilizing Manipulatives</strong><span>Honors thesis, 2023</span>Defended one year early.</li>
-                    </ul>
-                </section>
-            </section>
-        </main>
-
-        <footer>
-            <div class="footer-content">
-                <div class="footer-links">
-                    <div class="footer-links-group"><a href="/about/">About</a><a href="/experience/">Experience</a></div>
-                    <div class="footer-links-group"><a href="https://www.linkedin.com/in/garrettberliner" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:garrettberliner@gmail.com">Email</a></div>
-                </div>
+    <dialog class="card-dialog" id="card-fie-2025" aria-labelledby="card-fie-2025-title">
+        <div class="card-sheet">
+            <button class="card-close" type="button" data-close aria-label="Close">×</button>
+            <p class="sheet-head"><span>IEEE FIE</span><span>2025</span></p>
+            <h2 class="card-title" id="card-fie-2025-title">Impacts of Professional Development on Knowledge for Teaching Middle School Computer Science</h2>
+                    <p class="card-where">Nashville, TN · November 5, 2025</p>
+                    <p class="card-authors">G. Berliner, J. Parham-Mocello, &amp; M. Niess</p>
+                    <h3>My contribution</h3><p>1st author &amp; primary contributor - discovered frameworks, conducted qualitative &amp; quantitative analysis</p>
+                    <h3>Abstract</h3><p>This full research paper describes factors contributing to the knowledge and professional development (PD) of three different middle-school math and science teachers with a limited knowledge of computer science (CS) implementing a new CS curriculum throughout one academic year. We utilize the Technological Pedagogical Content Knowledge (TPACK) framework as a lens for assessing teacher knowledge and describe their PD with respect to the TPACK-of-Practice Model. We use thematic analysis on interviews, qualitative observational field notes, and curriculum and assessment modifications to answer the following research questions: 1) How does middle school teachers&#x27; knowledge for teaching a CS curriculum develop after one academic year, 2) what TPACK-of-Practice level do middle school teachers reach after teaching a CS curriculum for one academic year, and 3) how does PD impact middle school teachers&#x27; implementation of a CS curriculum? We report what PD practices effectively assisted with developing pedagogical content knowledge among the teachers, how the teachers leveraged their prior teaching knowledge and experience from their respective fields, and how the teachers&#x27; PD guided and supported their interactions with the curriculum and their understanding of the subject matter.</p>
+                    <h3>Citation</h3><p class="card-citation">G. Berliner, J. Parham-Mocello and M. Niess, &quot;Impacts of Professional Development on Knowledge for Teaching Middle School Computer Science,&quot; 2025 IEEE Frontiers in Education Conference (FIE), Nashville, TN, USA, 2025, pp. 1-10, doi: 10.1109/FIE63693.2025.11328506.</p>
+            <a class="btn btn-solid" href="https://doi.org/10.1109/FIE63693.2025.11328506" target="_blank" rel="noopener">Read the paper (DOI) →</a>
+        </div>
+    </dialog>
+    <dialog class="card-dialog" id="card-fie-2023" aria-labelledby="card-fie-2023-title">
+        <div class="card-sheet">
+            <button class="card-close" type="button" data-close aria-label="Close">×</button>
+            <p class="sheet-head"><span>IEEE FIE</span><span>2023</span></p>
+            <h2 class="card-title" id="card-fie-2023-title">Manipulatives for Teaching Computer Science Concepts</h2>
+                    <p class="card-where">College Station, TX · October 20, 2023</p>
+                    <p class="card-authors">J. Parham-Mocello, G. Berliner, &amp; A. Gupta</p>
+                    <h3>My contribution</h3><p>2nd author &amp; major contributor - created &amp; implemented innovative practices, collected &amp; analyzed data/observations, wrote several sections</p>
+                    <h3>Abstract</h3><p>Despite many initiatives to increase participation in K-12 computer science (CS), only about half of the public high schools offer CS, and only about a third of the K-8 public schools offer CS. The lack of participation has been attributed to feelings of not belonging, technology-rich programs creating divides among students, and negative belief systems that CS is socially isolating, lacks creativity or fun, and is for intelligent, white males, and we believe one contributing factor is the way CS is introduced, taught, and scaffolded. In this full paper, we present innovative pedagogical approaches to teach fundamental CS concepts, such as abstraction, representation, algorithms, and computation, to 6th grade students using manipulatives, which are physical objects that students interact with to teach or reinforce a concept. Through observational field notes from a 6th-grade classroom and interviews with the teacher, we discuss the affordances and drawbacks of the different approaches and manipulatives. We found that using manipulatives led to increased student engagement and participation with the material and made teaching the material more exciting and engaging for the teacher.</p>
+                    <h3>Citation</h3><p class="card-citation">J. Parham-Mocello, G. Berliner and A. Gupta, &quot;Manipulatives for Teaching Computer Science Concepts,&quot; 2023 IEEE Frontiers in Education Conference (FIE), College Station, TX, USA, 2023, pp. 1-9, doi: 10.1109/FIE58773.2023.10343500.</p>
+            <a class="btn btn-solid" href="https://doi.org/10.1109/FIE58773.2023.10343500" target="_blank" rel="noopener">Read the paper (DOI) →</a>
+        </div>
+    </dialog>
+    <dialog class="card-dialog" id="card-sigcse-2023" aria-labelledby="card-sigcse-2023-title">
+        <div class="card-sheet">
+            <button class="card-close" type="button" data-close aria-label="Close">×</button>
+            <p class="sheet-head"><span>ACM SIGCSE</span><span>2023</span></p>
+            <h2 class="card-title" id="card-sigcse-2023-title">Putting Computing on the Table: Using Physical Games to Teach Computer Science</h2>
+                    <p class="card-where">Toronto, ON · March 18, 2023</p>
+                    <p class="card-authors">J. Parham-Mocello, M. Erwig, M. Niess, J. Weber, M. Smith, &amp; G. Berliner</p>
+                    <h3>My contribution</h3><p>Helped with curriculum development, classroom implementation, data collection, qualitative + quantitative analysis. Co-wrote data analysis section. Presented at conference in Toronto, ON. (~30% acceptance rate, CORE A-ranked)</p>
+                    <h3>Presentation</h3><p>SIGCSE 2023 - Toronto, ON: Presented the data analysis section of the SIGCSE publication at the ACM&#x27;s largest technical symposium. SIGCSE is CORE A-ranked with a ~30% acceptance rate.</p>
+                    <h3>Abstract</h3><p>We describe a new introductory CS curriculum for middle schools that focuses on teaching CS concepts using the instructions and rules for playing simple, physical games. We deliberately avoid the use of technology and, in particular, programming, and we focus on games, such as tossing a coin to see who goes first and playing Tic-Tac-Toe. We report on middle-school students&#x27; understanding of basic CS concepts and their experiences with the curriculum. After piloting the curriculum in 6th and 7th grade electives, we found that students liked the curriculum and using games, while some other students reported struggling with the technical content in the algorithm unit and vocabulary across the curriculum. Overall, students gained an understanding of abstraction and representation, and most students could define an algorithm and recognize a condition. However, they could not correctly organize the instructions of an algorithm. Our results suggest that the non-coding, game-based curriculum engaged middle school students in basic CS concepts at the middle school level, but we believe there is room for improvement in delivering technical content and vocabulary related to algorithms.</p>
+                    <h3>Citation</h3><p class="card-citation">Jennifer Parham-Mocello, Martin Erwig, Margaret Niess, Jason Weber, Madelyn Smith, and Garrett Berliner. 2023. Putting Computing on the Table: Using Physical Games to Teach Computer Science. In Proceedings of the 54th ACM Technical Symposium on Computer Science Education V. 1 (SIGCSE 2023). Association for Computing Machinery, New York, NY, USA, 444–450.</p>
+            <a class="btn btn-solid" href="https://doi.org/10.1145/3545945.3569883" target="_blank" rel="noopener">Read the paper (DOI) →</a>
+        </div>
+    </dialog>
+    <dialog class="card-dialog" id="card-fie-2022" aria-labelledby="card-fie-2022-title">
+        <div class="card-sheet">
+            <button class="card-close" type="button" data-close aria-label="Close">×</button>
+            <p class="sheet-head"><span>IEEE FIE</span><span>2022</span></p>
+            <h2 class="card-title" id="card-fie-2022-title">Using a Functional Board Game Language to Teach Middle School Programming</h2>
+                    <p class="card-where">Uppsala, Sweden · October 15, 2022</p>
+                    <p class="card-authors">J. Parham-Mocello, M. Erwig, M. Niess, A. Nelson, J. Weber, &amp; G. Berliner</p>
+                    <h3>My contribution</h3><p>Assisted with data collection and co-wrote data analysis section.</p>
+                    <h3>Abstract</h3><p>In this work (a full paper on an innovative practice), we report on middle school students&#x27; experiences while learning a new text-based, functional domain-specific teaching language for programming well-known, simple physical games, such as tossing a coin to see who goes first or playing Tic-Tac-Toe. Based on students&#x27; responses after taking an 18-week, 7th grade elective, we find that the majority of the students like learning the new language because it is not block-based, it is not complicated, and it is in the domain of games. However, we also find that there are some students who say programming is what they like the least about the class, and the majority of the students report that they struggle the most with writing the syntax. Overall, the majority of students like the curriculum, language, and using games as a way to explain CS concepts and teach programming. Even though learning a text-based, functional programming language may be difficult for middle-school students, these results show that the domain-specific teaching language is an effective teaching vehicle at the middle school level.</p>
+                    <h3>Citation</h3><p class="card-citation">J. Parham-Mocello, M. Erwig, M. Niess, A. Nelson, J. Weber and G. Berliner, &quot;Using a Functional Board Game Language to Teach Middle School Programming,&quot; 2022 IEEE Frontiers in Education Conference (FIE), Uppsala, Sweden, 2022, pp. 1-9, doi: 10.1109/FIE56618.2022.9962569.</p>
+            <a class="btn btn-solid" href="https://doi.org/10.1109/FIE56618.2022.9962569" target="_blank" rel="noopener">Read the paper (DOI) →</a>
+        </div>
+    </dialog>
+    <dialog class="card-dialog" id="card-ms-thesis" aria-labelledby="card-ms-thesis-title">
+        <div class="card-sheet">
+            <button class="card-close" type="button" data-close aria-label="Close">×</button>
+            <p class="sheet-head"><span>M.S. Thesis</span><span>2025</span></p>
+            <h2 class="card-title" id="card-ms-thesis-title">Impacts of Professional Development on Knowledge for Teaching Computer Science</h2>
+                    <p class="card-where">Oregon State University · defended June 4, 2025</p>
+                    <p class="card-authors">Garrett Berliner</p>
+                    <h3>Defense</h3><p>Unanimous pass with no edits, defended June 4, 2025.</p>
+                    <h3>Committee</h3><p>Dr. Jennifer Parham-Mocello, Dr. Mary Beisiegel, Dr. Mike Bailey, Dr. J. Nicole von Germeten</p>
+            <a class="btn btn-solid" href="https://ir.library.oregonstate.edu/concern/graduate_thesis_or_dissertations/0r967c916?locale=en" target="_blank" rel="noopener">Read the thesis →</a>
+        </div>
+    </dialog>
+    <dialog class="card-dialog" id="card-hc-thesis" aria-labelledby="card-hc-thesis-title">
+        <div class="card-sheet">
+            <button class="card-close" type="button" data-close aria-label="Close">×</button>
+            <p class="sheet-head"><span>Honors Thesis</span><span>2023</span></p>
+            <h2 class="card-title" id="card-hc-thesis-title">Teaching Fundamental Computer Science Concepts Utilizing Manipulatives</h2>
+                    <p class="card-where">Oregon State University Honors College · Spring 2023</p>
+                    <p class="card-authors">Garrett Berliner</p>
+                    <h3>Defense</h3><p>Defended undergraduate honors thesis one year early (Spring 2023) - centered around developing &amp; implementing three innovative practices to increase student engagement with CS at the middle school level</p>
+                    <h3>Committee</h3><p>Dr. Jennifer Parham-Mocello, Dr. Mary Beisiegel, Dr. Robin Hess</p>
+            <a class="btn btn-solid" href="https://ir.library.oregonstate.edu/concern/honors_college_theses/0v8388485?locale=en" target="_blank" rel="noopener">Read the thesis →</a>
+        </div>
+    </dialog>
             </div>
-        </footer>
-    </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <ul class="footer-links">
+                <li><a href="/experience/">Experience</a></li>
+                <li><a href="/research/">Research</a></li>
+                <li><a href="https://www.linkedin.com/in/garrettberliner" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:garrettberliner@gmail.com">Email</a></li>
+            </ul>
+        </div>
+    </footer>
+
     <script src="/src/scripts/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="/src/scripts/site.js"></script>
 </body>
 </html>
