@@ -15,7 +15,6 @@
     --gold: #DBC7A1;
 
     --display: "Young Serif", Georgia, serif;
-    --wordmark: "Gloock", Georgia, serif;
     --sans: "Jost", "Avenir Next", Avenir, "Segoe UI", sans-serif;
     --mono: "Courier Prime", "Courier New", monospace;
 
@@ -126,18 +125,25 @@ main:focus {
     min-height: 4.5rem;
 }
 
+/* Rainbow home button */
 .header-logo {
     position: relative;
     z-index: 1001;
-    color: var(--cream);
-    font-family: var(--wordmark);
-    font-size: 1.45rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(219, 199, 161, 0.3);
+    border-radius: 10px;
+    font-size: 1.4rem;
+    line-height: 1;
     text-decoration: none;
-    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .header-logo:hover {
-    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(219, 199, 161, 0.12);
 }
 
 .site-header :focus-visible {
@@ -664,6 +670,24 @@ html:not(.js) .filter-status {
     display: none;
 }
 
+/* ---------- About ---------- */
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 4rem;
+}
+
+.about-text p {
+    max-width: 38rem;
+    margin: 0 0 1.25rem;
+    color: var(--brown);
+}
+
+.about-text p:last-child {
+    margin-bottom: 0;
+}
+
 /* ---------- Research card dialog ---------- */
 .card-dialog {
     width: min(720px, calc(100vw - 2rem));
@@ -1154,6 +1178,11 @@ html:not(.js) .filter-status {
         order: -1;
         width: min(78%, 300px);
     }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1207,6 +1236,12 @@ html:not(.js) .filter-status {
 
 
     .footer-links {
-        gap: 0.25rem 1.25rem;
+        gap: 0.25rem 0.8rem;
+    }
+
+    /* Keep all four footer links on one row down to 320px */
+    .footer-links a {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
     }
 }

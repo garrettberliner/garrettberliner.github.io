@@ -16,7 +16,7 @@ garrettberliner.github.io/
 ├── README.md
 │
 ├── about/
-│   └── index.html              # Photo + three-paragraph bio
+│   └── index.html              # Three-paragraph bio beside a photo
 │
 ├── experience/
 │   └── index.html              # Year-by-year timeline with category filters
@@ -40,8 +40,8 @@ garrettberliner.github.io/
     ├── assets/
     │   ├── IMG_3456.jpg        # Profile photo (original)
     │   ├── IMG_3456-web.jpg    # Web-sized copy used on Home
-    │   ├── IMG_6428.jpg        # Profile photo (About)
-    │   ├── IMG_6428-web.jpg    # Web-sized copy for the (commented-out) photo wall
+    │   ├── IMG_6428.jpg        # Profile photo (original)
+    │   ├── IMG_6428-web.jpg    # Web-sized copy used on About
     │   ├── photos/README.md    # How to turn the homepage photo wall back on
     │   ├── Dec-25-Resume.pdf   # Resume PDF
     │   └── Dec-25-CV.pdf       # CV PDF
@@ -51,8 +51,8 @@ garrettberliner.github.io/
     │   └── site.js             # Redesigned pages: experience filters, research card popups, photo viewer
     │
     └── styles/
-        ├── main.css            # Original design (About, Resume, CV, Diary, 404)
-        └── site.css            # Redesigned pages (Home, Experience, Research)
+        ├── main.css            # Original design (Resume, CV, Diary, 404)
+        └── site.css            # Redesigned pages (Home, About, Experience, Research)
 ```
 
 ## Architecture
@@ -60,8 +60,9 @@ garrettberliner.github.io/
 ### Technology
 
 - **Pure static HTML/CSS/JS** — no build tools, no bundler, no framework
-- **Two stylesheets during the redesign** — Home, Experience, and Research use `site.css` + `site.js`; About, Resume, CV, Diary, and 404 still use the original `main.css`. Every page uses `main.js` for the mobile menu.
-- **Google Fonts** — redesigned pages: Young Serif (headings), Jost (body), Courier Prime (labels), Gloock (header name). Original pages: DM Serif Display + Inter.
+- **Two stylesheets during the redesign** — Home, About, Experience, and Research use `site.css` + `site.js`; Resume, CV, Diary, and 404 still use the original `main.css`. Every page uses `main.js` for the mobile menu.
+- **Google Fonts** — redesigned pages: Young Serif (headings), Jost (body), Courier Prime (labels). Original pages: DM Serif Display + Inter.
+- **Home button** — the 🌈 in the header links home on every page (labeled "Garrett Berliner - Home" for screen readers).
 - **Navigation** — static header markup in every page (no runtime fetch), so it renders instantly and works without JavaScript. The current page's link has `aria-current="page"` set in that page's HTML. When editing the nav, update all pages: `index.html`, `about/`, `experience/`, `research/`, `resume/`, `cv/`, `diary/index.html`, `diary/entry.html`, `404.html`
 - **Diary** — fully data-driven from `diary/entries.json`; cards and detail pages rendered dynamically by JavaScript
 
