@@ -14,76 +14,68 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌈</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Jost:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="/src/styles/main.css">
+    <link rel="stylesheet" href="/src/styles/site.css">
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header>
-        <a href="/" class="header-logo header-logo--home" aria-label="Garrett Berliner - Home" title="Home">
-            <span aria-hidden="true">🌈</span>
-        </a>
 
-        <nav aria-label="Main navigation">
-            <ul class="nav-menu" id="primary-nav">
-                <li><a href="/about/" class="active" aria-current="page">About</a></li>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="/" class="header-logo" aria-label="Garrett Berliner - Home" title="Home"><span aria-hidden="true">🌈</span></a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-menu" id="primary-nav">
+                    <li><a href="/about/" aria-current="page">About</a></li>
+                    <li><a href="/experience/">Experience</a></li>
+                    <li><a href="/research/">Research</a></li>
+                    <li><a href="/resume/">Resume</a></li>
+                    <li><a href="/cv/">CV</a></li>
+                    <li class="nav-cta"><a href="mailto:garrettberliner@gmail.com">Email me</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" data-breakpoint="(max-width: 900px)">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro">
+            <div class="wrap">
+                <h1 class="page-title">About</h1>
+                <p class="page-lede">Here's a bit about myself :)!</p>
+            </div>
+        </section>
+
+        <section class="section section-tight">
+            <div class="wrap about-layout">
+                <div class="about-text">
+                    <p>I grew up moving around the United States - in Puerto Rico, Texas, Virginia, Michigan, New York, Washington D.C., &amp; Oregon, which first-hand showed me the immense value &amp; importance diverse perspectives provide. During this time, the only way I could keep in touch with friends was through technology &amp; the internet, which sparked my initial curiosity for computer science.</p>
+                    <p>During my undergraduate &amp; master's, I spent over 4 years conducting <a href="/research/">Computing Education Research</a> under <a href="https://web.engr.oregonstate.edu/~parhammj/" target="_blank" rel="noopener">Dr. Jennifer Parham-Mocello</a>. We investigated innovative practices to make CS more accessible &amp; engaging through game-oriented curriculum, along with how to most effectively support &amp; empower K-12 CS teachers without a background in CS. This netted 4 double-blind peer-reviewed <a href="/research/">publications</a> &amp; 2 theses.</p>
+                    <p>In my free time, I love travelling &amp; experiencing new things! I'm extremely fortunate to live in the Pacific Northwest &amp; take the opportunity to immerse myself in nature whenever I can. A life-goal of mine is to visit all 7 continents &amp; all 50 states. Recently, I've been enjoying cooking, playing soccer, hosting board game nights with friends, &amp; mushroom foraging.</p>
+                </div>
+                <figure class="hero-photo about-photo">
+                    <img src="/src/assets/IMG_6428-web.jpg" alt="Garrett Berliner outdoors" width="857" height="1000">
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <ul class="footer-links">
                 <li><a href="/experience/">Experience</a></li>
                 <li><a href="/research/">Research</a></li>
-                <li><a href="/resume/">Resume</a></li>
-                <li><a href="/cv/">CV</a></li>
+                <li><a href="https://www.linkedin.com/in/garrettberliner" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="mailto:garrettberliner@gmail.com">Email</a></li>
             </ul>
-        </nav>
-
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </header>
-    <div class="page-wrapper page-wrapper--about">
-        <div class="organic-shape organic-shape--red" style="width:400px;height:400px;top:5%;right:-150px;"></div>
-        <div class="organic-shape organic-shape--orange" style="width:350px;height:350px;bottom:10%;left:-100px;"></div>
-        <div class="organic-shape organic-shape--brown" style="width:300px;height:300px;bottom:40%;right:-120px;"></div>
-
-        <main id="main-content" tabindex="-1">
-            <section class="content-section">
-                <div class="about-hero">
-                    <div class="about-hero-photo">
-                        <img src="/src/assets/IMG_6428.jpg" alt="Garrett Berliner outdoors">
-                    </div>
-                    <div class="about-hero-card">
-                        <h1 class="about-hero-eyebrow">Here's a bit about myself :)!</h1>
-                        <p>
-                            I grew up moving around the United States - in Puerto Rico, Texas, Virginia, Michigan, New York, Washington D.C., &amp; Oregon, which first-hand showed me the immense value &amp; importance diverse perspectives provide. During this time, the only way I could keep in touch with friends was through technology &amp; the internet, which sparked my initial curiosity for computer science.
-                        </p>
-                        <p>
-                            During my undergraduate &amp; master's, I spent over 4 years conducting <a href="/research/">Computing Education Research</a> under <a href="https://web.engr.oregonstate.edu/~parhammj/" target="_blank" rel="noopener">Dr. Jennifer Parham-Mocello</a>. We investigated innovative practices to make CS more accessible &amp; engaging through game-oriented curriculum, along with how to most effectively support &amp; empower K-12 CS teachers without a background in CS. This netted 4 double-blind peer-reviewed <a href="/research/">publications</a> &amp; 2 theses.
-                        </p>
-                        <p>
-                            In my free time, I love travelling &amp; experiencing new things! I'm extremely fortunate to live in the Pacific Northwest &amp; take the opportunity to immerse myself in nature whenever I can. A life-goal of mine is to visit all 7 continents &amp; all 50 states. Recently, I've been enjoying cooking, playing soccer, hosting board game nights with friends, &amp; mushroom foraging.
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <div class="footer-content">
-                <div class="footer-links">
-                    <div class="footer-links-group">
-                        <a href="/experience/">Experience</a>
-                        <a href="/research/">Research</a>
-                    </div>
-                    <div class="footer-links-group">
-                        <a href="https://www.linkedin.com/in/garrettberliner" target="_blank" rel="noopener">LinkedIn</a>
-                        <a href="mailto:garrettberliner@gmail.com">Email</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </div>
+        </div>
+    </footer>
 
     <script src="/src/scripts/main.js" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="/src/scripts/site.js"></script>
 </body>
 </html>
