@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Reset if the window grows past the mobile breakpoint or the page is restored from cache.
-    window.matchMedia("(max-width: 768px)").addEventListener("change", (event) => {
+    window.matchMedia(toggle.dataset.breakpoint || "(max-width: 768px)").addEventListener("change", (event) => {
       if (!event.matches && isOpen()) setOpen(false);
     });
     window.addEventListener("pageshow", (event) => {

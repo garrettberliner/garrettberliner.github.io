@@ -10,26 +10,25 @@ Live at: [garrettberliner.github.io](https://garrettberliner.github.io)
 
 ```
 garrettberliner.github.io/
-├── index.html                  # Home / Hero page
+├── index.html                  # Home: intro + photo (photo wall is commented out)
 ├── 404.html                    # Custom 404 error page
 ├── LICENSE
 ├── README.md
 │
 ├── about/
-│   └── index.html              # Photo + short overview paragraph
+│   └── index.html              # Photo + three-paragraph bio
 │
 ├── experience/
-│   └── index.html              # Bulleted list: professional, education,
-│                                  research & teaching, leadership
+│   └── index.html              # Year-by-year timeline with category filters
 │
 ├── research/
-│   └── index.html              # Bulleted list of publications & theses
+│   └── index.html              # Catalog cards for publications & theses
 │
 ├── cv/
-│   └── index.html              # Link to the CV PDF
+│   └── index.html              # CV PDF preview + download button
 │
 ├── resume/
-│   └── index.html              # Link to the resume PDF
+│   └── index.html              # Resume PDF preview + download button
 │
 ├── diary/                       # Diary section (currently hidden from nav)
 │   ├── index.html              # Diary listing — data-driven from JSON
@@ -39,16 +38,21 @@ garrettberliner.github.io/
 │
 └── src/
     ├── assets/
-    │   ├── IMG_3456.jpg        # Profile photo (Home)
+    │   ├── IMG_3456.jpg        # Profile photo (original)
+    │   ├── IMG_3456-web.jpg    # Web-sized copy used on Home
     │   ├── IMG_6428.jpg        # Profile photo (About)
+    │   ├── IMG_6428-web.jpg    # Web-sized copy for the (commented-out) photo wall
+    │   ├── photos/README.md    # How to turn the homepage photo wall back on
     │   ├── Dec-25-Resume.pdf   # Resume PDF
     │   └── Dec-25-CV.pdf       # CV PDF
     │
     ├── scripts/
-    │   └── main.js             # Mobile menu behavior, diary rendering
+    │   ├── main.js             # Mobile menu (all pages), diary rendering
+    │   └── site.js             # Redesigned pages: experience filters, research card popups, photo viewer
     │
     └── styles/
-        └── main.css            # All site CSS
+        ├── main.css            # Original design (About, Resume, CV, Diary, 404)
+        └── site.css            # Redesigned pages (Home, Experience, Research)
 ```
 
 ## Architecture
@@ -56,49 +60,42 @@ garrettberliner.github.io/
 ### Technology
 
 - **Pure static HTML/CSS/JS** — no build tools, no bundler, no framework
-- **Google Fonts** — DM Serif Display (headings) + Inter (body)
-- **Navigation** — static header markup in every page (no runtime fetch), so it renders instantly and works without JavaScript. The current page's link has `class="active" aria-current="page"` set in that page's HTML. When editing the nav, update all pages: `index.html`, `about/`, `experience/`, `research/`, `resume/`, `cv/`, `diary/index.html`, `diary/entry.html`, `404.html`
+- **Two stylesheets during the redesign** — Home, Experience, and Research use `site.css` + `site.js`; About, Resume, CV, Diary, and 404 still use the original `main.css`. Every page uses `main.js` for the mobile menu.
+- **Google Fonts** — redesigned pages: Young Serif (headings), Jost (body), Courier Prime (labels), Gloock (header name). Original pages: DM Serif Display + Inter.
+- **Navigation** — static header markup in every page (no runtime fetch), so it renders instantly and works without JavaScript. The current page's link has `aria-current="page"` set in that page's HTML. When editing the nav, update all pages: `index.html`, `about/`, `experience/`, `research/`, `resume/`, `cv/`, `diary/index.html`, `diary/entry.html`, `404.html`
 - **Diary** — fully data-driven from `diary/entries.json`; cards and detail pages rendered dynamically by JavaScript
 
-### Design System
+### Design System (redesigned pages)
 
 | Token | Value |
 |---|---|
-| Primary background | `#F5EDE3` (cream) |
-| Primary text | `#3B2A1F` (forest) |
-| Accent | `#D4764E` (burnt orange) |
-| Hover accent | `#C4553A` (terracotta) |
-| Card style | Glassmorphism — translucent backgrounds, `backdrop-filter: blur(16px)`, multi-layered shadows |
-| Card hover | Shadow + gradient top border (no movement) |
-| Border radius | `20px` (cards), `12px` (buttons) |
-| Transitions | Color, shadow, and opacity only — no motion animations |
+| Background | `#F5EDE3` (cream), `#EBE0D0` (sand bands), `#FBF6EE` (card paper) |
+| Text | `#3B2A1F` (ink); muted `#745A48` |
+| Header & footer | Dark `#3B2A1F` band with `#DBC7A1` (gold) accents |
+| Accents | `#8B3A2A` (deep red) for labels, `#9A4A2B` for links (5.3:1 contrast) |
+| Cards | Flat paper, 1px border, 4px radius — no shadows or glass effects |
+| Motion | One gentle fade on the homepage intro; hover changes color only. Honors reduced motion. |
 
 ### Key Features
 
-- **No motion animations** — no entrance, typewriter, floating, drifting, pulsing, or hover-lift effects
-- **Simple list pages** — Experience and Research are plain bulleted lists
-- **Direct PDF links** — Resume and CV pages link straight to the PDFs
-- **Mobile menu** — full-screen menu at ≤768px; closes via the toggle, a link, tapping empty space, Escape, or widening past the breakpoint; keeps keyboard focus inside while open
-- **Nav states** — hover shows a light background; only the current page is underlined
-- **Focus-visible styles** — 2px burnt-orange outlines for keyboard navigation
-- **Skip-to-content link** — accessible jump link before the navigation
-- **No-JavaScript support** — an inline `<head>` script adds `js` to `<html>`; without it, mobile nav links render inline instead of behind the menu button
+- **Experience timeline** — entries grouped by start year, with the year pinned beside them while scrolling (desktop). Filter buttons (Tech Industry, Education, Research & Teaching, Leadership & Development, Presentations) narrow the list. Each entry shows its main point, with a **More +** toggle for details. The TPM role nests numbered **Key workstreams** (each with its own toggle) and an **Additional** group inside More.
+- **Research catalog** — publications and theses as cards (venue · location, year). **Read more** opens a popup with contribution, abstract, citation, and a link to the paper or thesis; **Presented** marks papers Garrett presented. Without JavaScript, card details appear in the page.
+- **PDF pages** — Resume and CV show an inline preview with a download button below (touch devices get just the button)
+- **Mobile menu** — full-screen menu (≤900px on redesigned pages, ≤768px elsewhere); closes via the toggle, a link, tapping empty space, Escape, or widening past the breakpoint; keeps keyboard focus inside while open
+- **Accessibility** — skip link, visible focus rings, `aria-current`, `aria-pressed` filters, keyboard-operable toggles and popups, WCAG AA color contrast
+- **No-JavaScript support** — an inline `<head>` script adds `js` to `<html>`; without it, mobile nav links render inline and Experience shows every entry
 - **Open Graph + Twitter Card meta** — rich previews on social media sharing
 - **Custom 404 page** — with navigation back to the site
 
-### Responsive Breakpoints
+### Editing content
 
-| Breakpoint | Target |
-|---|---|
-| `> 1024px` | Desktop (full layout) |
-| `≤ 1024px` | Tablet (single-column about hero, stacked doc hero) |
-| `≤ 768px` | Mobile (hamburger menu, stacked layouts, PDF fallback) |
-| `≤ 480px` | Small mobile (reduced typography, compact cards) |
+- **Experience / Research** — plain static HTML. Copy an existing `<article class="entry">` (Experience) or card + its `<dialog>` (Research) and edit the text. Experience entries need a `data-cat` of `work`, `education`, `teaching`, `leadership`, or `talks` so the filters pick them up.
+- **Homepage photo wall** — commented out in `index.html` (search for "PHOTO WALL"); see `src/assets/photos/README.md` to turn it back on.
 
-### JavaScript Modules (main.js)
+### JavaScript
 
-1. **Mobile menu** — open/close, Escape, tap-outside, focus trap, `inert` background, breakpoint reset
-2. **Diary loader** — fetches `entries.json`, renders cards, filters, and detail pages (entry text is HTML-escaped)
+- **main.js** — mobile menu (open/close, Escape, tap-outside, focus trap, `inert` background, breakpoint reset via the toggle's `data-breakpoint`) and the diary loader (entry text is HTML-escaped)
+- **site.js** — experience filters, research card popups (native `<dialog>`), and the photo-wall viewer
 
 ## Local Development
 
