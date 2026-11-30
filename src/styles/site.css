@@ -179,17 +179,6 @@ main:focus {
     border-bottom-color: var(--gold);
 }
 
-.nav-menu .nav-cta a {
-    padding: 0.55rem 1.1rem;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-}
-
-.nav-menu .nav-cta a:hover {
-    background: var(--gold);
-    color: var(--ink);
-}
-
 .header-logo,
 .nav-menu a,
 .menu-toggle {
@@ -1129,10 +1118,6 @@ html:not(.js) .filter-status {
 
     .nav-menu a {
         font-size: 1rem;
-    }
-
-    .nav-menu .nav-cta {
-        margin-top: 0.5rem;
     }
 
     /* Without JavaScript the menu can't open, so show the links inline */
